@@ -127,6 +127,10 @@ h1{font:400 clamp(30px,4vw,44px)/1.05 "Black Han Sans",sans-serif;margin:0;lette
 .login[hidden],.runbar[hidden]{display:none}
 #pin{width:7em;letter-spacing:.2em}
 #pin::placeholder{letter-spacing:0}
+.who select{font:inherit;font-size:16px;min-height:40px;padding:0 8px;border:1.5px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink)}
+.m-class .who select{border:0;border-bottom:1.5px solid #141414;border-radius:0;font-family:"Nanum Pen Script",cursive;font-size:24px;color:#1f3fa8}
+.m-quiz .who select{border-radius:0;border:3px solid #05060c;background:#f4f1e6;color:#14182b;font-family:Galmuri,sans-serif}
+.homeB{font-size:14px!important}
 .saved{font-size:13px;color:var(--mut);white-space:nowrap}
 .saved.bad{color:var(--axis);font-weight:700}
 .wmsg.info{color:var(--mut)}
@@ -143,7 +147,9 @@ body.running header{display:none}
 .result[hidden]{display:none}
 .result h2{margin:0 0 6px;font-size:22px}
 .big{font:400 clamp(30px,5vw,44px)/1.1 "Black Han Sans",sans-serif;color:var(--ally);margin:4px 0 10px}
-.top5{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;max-width:520px}
+.top5s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1040px}
+@media(max-width:700px){.top5s{grid-template-columns:minmax(0,1fr)}}
+.top5{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
 .top5 li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border-radius:8px;padding:8px 12px}
 .top5 b{font:400 20px/1 "Black Han Sans",sans-serif;color:var(--axis)}
 .top5 span:last-child{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
@@ -204,6 +210,16 @@ body.m-rank{background-color:#0b0e1c;background-image:radial-gradient(#ffffff26 
 @keyframes blink{50%{opacity:0}}
 .board{margin:clamp(18px,3vh,30px) 0 0;border:4px solid #05060c;background:#070a18}
 .board[hidden]{display:none}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:16px}
+.boards[hidden],.rcls[hidden]{display:none}
+@media(max-width:760px){.boards{grid-template-columns:minmax(0,1fr)}}
+.bt{margin:0;text-align:center;font:700 clamp(18px,2.4vw,26px)/1.2 Galmuri,sans-serif;color:#fff;background:#05060c;padding:8px}
+.bs{margin:6px 0 0;text-align:center;color:#8f98c2;font-size:14px}
+.boards .board{margin:0}
+.boards .board .row{grid-template-columns:3em minmax(0,1fr) auto;gap:10px;font-size:clamp(16px,2vw,24px);padding:12px 14px}
+.rcls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.rcls button{font:700 16px Galmuri,sans-serif;min-height:44px;min-width:64px;padding:0 12px;border:3px solid #05060c;background:#c9cde0;color:#14182b;cursor:pointer;box-shadow:inset -3px -3px 0 #8a90ad,inset 3px 3px 0 #fff}
+.rcls button.on{background:#e8c04a;box-shadow:inset -3px -3px 0 #a7821f,inset 3px 3px 0 #fff2b3}
 .board .row{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;align-items:center;gap:16px;padding:clamp(10px,1.8vh,18px) clamp(14px,2.4vw,26px);border-bottom:4px dashed #1f2650;font-size:clamp(20px,3.4vw,38px);font-weight:700}
 .board .row:last-child{border-bottom:0}
 .board .head{font-size:clamp(13px,1.6vw,16px);color:#8f98c2;padding-block:10px;font-weight:400}
@@ -348,7 +364,11 @@ body.m-quiz{--bg:#14182b;--ink:#f4f1e6;--mut:#a6aed0;--panel:#1d2550;--line:#3a4
 <div class="rtop"><svg class="spr" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="2" width="6" height="1" fill="#1a1a1a"/><rect x="3" y="3" width="2" height="1" fill="#1a1a1a"/><rect x="5" y="3" width="6" height="1" fill="#64773f"/><rect x="11" y="3" width="2" height="1" fill="#1a1a1a"/><rect x="2" y="4" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="4" width="10" height="1" fill="#64773f"/><rect x="13" y="4" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="5" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="5" width="12" height="1" fill="#64773f"/><rect x="14" y="5" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="6" width="14" height="1" fill="#1a1a1a"/><rect x="2" y="7" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="7" width="10" height="1" fill="#f2c49b"/><rect x="13" y="7" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="8" width="2" height="1" fill="#f2c49b"/><rect x="5" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="6" y="8" width="4" height="1" fill="#f2c49b"/><rect x="10" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="11" y="8" width="2" height="1" fill="#f2c49b"/><rect x="13" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="9" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="9" width="1" height="1" fill="#d9a074"/><rect x="4" y="9" width="3" height="1" fill="#f2c49b"/><rect x="7" y="9" width="1" height="1" fill="#d9a074"/><rect x="8" y="9" width="4" height="1" fill="#f2c49b"/><rect x="12" y="9" width="1" height="1" fill="#d9a074"/><rect x="13" y="9" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="10" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="10" width="10" height="1" fill="#f2c49b"/><rect x="13" y="10" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="11" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="11" width="3" height="1" fill="#f2c49b"/><rect x="6" y="11" width="4" height="1" fill="#1a1a1a"/><rect x="10" y="11" width="3" height="1" fill="#f2c49b"/><rect x="13" y="11" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="12" width="1" height="1" fill="#1a1a1a"/><rect x="4" y="12" width="8" height="1" fill="#f2c49b"/><rect x="12" y="12" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="13" width="3" height="1" fill="#1a1a1a"/><rect x="5" y="13" width="6" height="1" fill="#f2c49b"/><rect x="11" y="13" width="3" height="1" fill="#1a1a1a"/><rect x="1" y="14" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="14" width="4" height="1" fill="#4a5733"/><rect x="6" y="14" width="4" height="1" fill="#64773f"/><rect x="10" y="14" width="4" height="1" fill="#4a5733"/><rect x="14" y="14" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="15" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="15" width="5" height="1" fill="#4a5733"/><rect x="6" y="15" width="4" height="1" fill="#64773f"/><rect x="10" y="15" width="5" height="1" fill="#4a5733"/><rect x="15" y="15" width="1" height="1" fill="#1a1a1a"/></svg><h1>★ HIGH SCORE ★</h1><svg class="spr" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="8" height="1" fill="#1a1a1a"/><rect x="3" y="2" width="1" height="1" fill="#1a1a1a"/><rect x="4" y="2" width="8" height="1" fill="#8a8f99"/><rect x="12" y="2" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="3" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="3" width="10" height="1" fill="#8a8f99"/><rect x="13" y="3" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="4" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="4" width="10" height="1" fill="#8a8f99"/><rect x="13" y="4" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="5" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="5" width="12" height="1" fill="#8a8f99"/><rect x="14" y="5" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="6" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="6" width="1" height="1" fill="#62676f"/><rect x="3" y="6" width="1" height="1" fill="#1a1a1a"/><rect x="4" y="6" width="8" height="1" fill="#f2c49b"/><rect x="12" y="6" width="1" height="1" fill="#1a1a1a"/><rect x="13" y="6" width="1" height="1" fill="#62676f"/><rect x="14" y="6" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="7" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="7" width="10" height="1" fill="#f2c49b"/><rect x="13" y="7" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="8" width="2" height="1" fill="#f2c49b"/><rect x="5" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="6" y="8" width="4" height="1" fill="#f2c49b"/><rect x="10" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="11" y="8" width="2" height="1" fill="#f2c49b"/><rect x="13" y="8" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="9" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="9" width="1" height="1" fill="#d9a074"/><rect x="4" y="9" width="3" height="1" fill="#f2c49b"/><rect x="7" y="9" width="1" height="1" fill="#d9a074"/><rect x="8" y="9" width="4" height="1" fill="#f2c49b"/><rect x="12" y="9" width="1" height="1" fill="#d9a074"/><rect x="13" y="9" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="10" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="10" width="10" height="1" fill="#f2c49b"/><rect x="13" y="10" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="11" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="11" width="4" height="1" fill="#f2c49b"/><rect x="7" y="11" width="2" height="1" fill="#1a1a1a"/><rect x="9" y="11" width="4" height="1" fill="#f2c49b"/><rect x="13" y="11" width="1" height="1" fill="#1a1a1a"/><rect x="3" y="12" width="1" height="1" fill="#1a1a1a"/><rect x="4" y="12" width="8" height="1" fill="#f2c49b"/><rect x="12" y="12" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="13" width="3" height="1" fill="#1a1a1a"/><rect x="5" y="13" width="6" height="1" fill="#f2c49b"/><rect x="11" y="13" width="3" height="1" fill="#1a1a1a"/><rect x="1" y="14" width="1" height="1" fill="#1a1a1a"/><rect x="2" y="14" width="4" height="1" fill="#62676f"/><rect x="6" y="14" width="4" height="1" fill="#8a8f99"/><rect x="10" y="14" width="4" height="1" fill="#62676f"/><rect x="14" y="14" width="1" height="1" fill="#1a1a1a"/><rect x="0" y="15" width="1" height="1" fill="#1a1a1a"/><rect x="1" y="15" width="5" height="1" fill="#62676f"/><rect x="6" y="15" width="4" height="1" fill="#8a8f99"/><rect x="10" y="15" width="5" height="1" fill="#62676f"/><rect x="15" y="15" width="1" height="1" fill="#1a1a1a"/></svg></div>
 <p class="rsub" id="rsub">선생님 비밀번호를 넣어 주세요</p>
 <div class="rgate" id="rgate"><input id="rpw" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호"><button type="button" id="rgo">열기</button></div>
-<div class="board" id="rboard" hidden><div class="row head"><span>RANK</span><span>NAME</span><span>TIME</span></div></div>
+<div class="rcls" id="rcls" hidden></div>
+<div class="boards" id="rboards" hidden>
+<div><h2 class="bt" id="bt1">반별 TOP 5</h2><div class="board" id="rboard1"></div><p class="bs" id="bs1"></p></div>
+<div><h2 class="bt">2학년 전체 TOP 5</h2><div class="board" id="rboard2"></div><p class="bs" id="bs2"></p></div>
+</div>
 <p class="rfoot">모든 빈칸을 맞힌 기록만 · 학생마다 한 번만 · 5초마다 새로 고침 <span class="blink">●</span> LIVE</p>
 <button class="rback" id="rback" type="button">← 처음 화면</button>
 </div>
@@ -362,9 +382,11 @@ body.m-quiz{--bg:#14182b;--ink:#f4f1e6;--mut:#a6aed0;--panel:#1d2550;--line:#3a4
 <div class="who" id="who" hidden>
 <div class="login" id="login">
 <label>학번 <input id="sid" inputmode="numeric" maxlength="10" autocomplete="off"></label>
+<label>반 <select id="cls"><option value="">선택</option><option value="1">1반</option><option value="2">2반</option><option value="3">3반</option><option value="4">4반</option><option value="5">5반</option><option value="6">6반</option><option value="7">7반</option><option value="8">8반</option><option value="9">9반</option><option value="10">10반</option><option value="11">11반</option><option value="12">12반</option><option value="13">13반</option><option value="14">14반</option><option value="15">15반</option></select></label>
 <label>이름 <input id="sname" maxlength="10" autocomplete="off"></label>
 <label>복구 코드 <input id="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="숫자 4자리" autocomplete="off"></label>
 <button class="btn pri" id="loginBtn" type="button">들어가기</button>
+<span class="sp"></span><button class="btn homeB" type="button">← 처음 화면</button>
 </div>
 <div class="runbar" id="runbar" hidden>
 <b id="meTxt"></b>
@@ -377,6 +399,7 @@ body.m-quiz{--bg:#14182b;--ink:#f4f1e6;--mut:#a6aed0;--panel:#1d2550;--line:#3a4
 <button class="btn" id="resetBtn" type="button">처음부터 다시</button>
 <button class="btn pri" id="startBtn" type="button" hidden>시작</button>
 <button class="btn pri" id="submitBtn" type="button" hidden>제출하기</button>
+<button class="btn homeB" type="button">← 처음 화면</button>
 </div>
 <p class="wmsg" id="wmsg" aria-live="polite"></p>
 </div>
@@ -833,7 +856,7 @@ function paintInset() {
   ib.hidden = !any;
   if (any) ibt.textContent = D.steps[tab][step].y + " 사건이 일어난 곳";
 }
-const who = document.getElementById("who"), sidI = document.getElementById("sid"), snameI = document.getElementById("sname"), pinI = document.getElementById("pin");
+const who = document.getElementById("who"), sidI = document.getElementById("sid"), snameI = document.getElementById("sname"), pinI = document.getElementById("pin"), clsI = document.getElementById("cls");
 const loginBox = document.getElementById("login"), runbar = document.getElementById("runbar"), loginBtn = document.getElementById("loginBtn");
 const meTxt = document.getElementById("meTxt"), savedTxt = document.getElementById("savedTxt");
 const startBtn = document.getElementById("startBtn"), submitBtn = document.getElementById("submitBtn"), resetBtn = document.getElementById("resetBtn"), nextBlankBtn = document.getElementById("nextBlank");
@@ -856,7 +879,7 @@ async function call(fn, arg) {
   if (!j.ok) throw new Error(j.error || "알 수 없는 오류");
   return j.data;
 }
-function cred() { return { mode: MODE, sid: me.sid, name: me.name, pin: me.pin }; }
+function cred() { return { mode: MODE, sid: me.sid, name: me.name, pin: me.pin, cls: me.cls }; }
 function allAnswers() { const out = {}; for (const k of KEYS) out[k] = saved[k] || ""; return out; }
 function countAll() { let ok = 0; for (const k of KEYS) if (okKey(k, saved[k])) ok++; return [ok, KEYS.length]; }
 function setGate(on) { document.body.classList.toggle("gated", on); const sp = document.getElementById("splash"); if (sp) sp.hidden = !(MODE === "quiz" && on); }
@@ -875,19 +898,20 @@ async function pushSave() {
 }
 
 async function doLogin() {
-  const sid = sidI.value.trim(), name = snameI.value.trim(), pin = pinI.value.trim();
+  const sid = sidI.value.trim(), name = snameI.value.trim(), pin = pinI.value.trim(), cls = clsI.value;
   if (!sid || !name) { msg("학번과 이름을 입력해 주세요."); (sid ? snameI : sidI).focus(); return; }
+  if (!cls) { msg("반을 골라 주세요."); clsI.focus(); return; }
   if (!/^\d{4}$/.test(pin)) { msg("복구 코드는 숫자 4자리로 정해 주세요."); pinI.focus(); return; }
   loginBtn.disabled = true; msg("확인 중…", true);
   try {
-    const r = await call("login", { mode: MODE, sid, name, pin });
-    me = { sid, name, pin };
-    try { localStorage.setItem("ww2-who", JSON.stringify({ sid, name })); } catch (e) {}
+    const r = await call("login", { mode: MODE, sid, name, pin, cls });
+    me = { sid, name, pin, cls };
+    try { localStorage.setItem("ww2-who", JSON.stringify({ sid, name, cls })); } catch (e) {}
     let local = null; try { local = JSON.parse(localStorage.getItem(localKey()) || "null"); } catch (e) {}
     saved = r.answers || {};
     if (local && local.answers && local.at > (r.savedAt || 0) && !r.submitted) { saved = local.answers; dirty = true; setTimeout(pushSave, 300); }
     loginBox.hidden = true; runbar.hidden = false;
-    meTxt.textContent = sid + " " + name;
+    meTxt.textContent = cls + "반 " + sid + " " + name;
     setSaved(r.status === "new" ? "새로 시작" : "이어서 하기 ✓");
     const clockGap = r.now - Date.now();
     if (MODE === "quiz") {
@@ -993,12 +1017,18 @@ function showResult(res) {
   resultEl.append(el("h2", null, res.correct === res.total ? "★ MISSION CLEAR ★" : "기록 제출 완료"));
   resultEl.append(el("div", "big", fmt(Number(res.seconds) || 0)));
   resultEl.append(el("p", null, res.total + "개 빈칸 중 " + res.correct + "개 정답" + (res.correct === res.total ? "" : " · 순위는 모든 빈칸을 맞힌 사람만 들어가요")));
-  if (res.top && res.top.top) {
-    resultEl.append(el("h3", null, "지금 순위 TOP 5"));
-    const ol = el("ol", "top5");
-    if (!res.top.top.length) ol.append(el("li", null, "아직 완주한 사람이 없어요."));
-    res.top.top.forEach((r, i) => { const li = el("li"); li.append(el("b", null, String(i + 1)), el("span", null, r.sid + " " + r.name), el("span", null, fmt(r.seconds))); ol.append(li); });
-    resultEl.append(ol);
+  if (res.top && res.top.all) {
+    const boards = el("div", "top5s");
+    const mine = me && res.top.classes ? res.top.classes[me.cls] : null;
+    for (const b of [mine || { label: (me ? me.cls + "반" : "우리 반"), top: [] }, res.top.all]) {
+      const box = el("div");
+      box.append(el("h3", null, b.label + " TOP 5"));
+      const ol = el("ol", "top5");
+      if (!b.top.length) ol.append(el("li", null, "아직 완주한 사람이 없어요."));
+      b.top.forEach((r, i) => { const li = el("li"); li.append(el("b", null, String(i + 1)), el("span", null, r.cls + "반 " + r.sid + " " + r.name), el("span", null, fmt(r.seconds))); ol.append(li); });
+      box.append(ol); boards.append(box);
+    }
+    resultEl.append(boards);
   }
   const rv = el("div", "review");
   rv.append(el("h2", null, "정답 모아 보기"));
@@ -1037,26 +1067,44 @@ if (MODE === "menu") {
 if (MODE === "rank") {
   document.body.classList.add("m-rank");
   document.getElementById("rankView").hidden = false;
-  const rsub = document.getElementById("rsub"), rgate = document.getElementById("rgate"), rpw = document.getElementById("rpw"), rboard = document.getElementById("rboard");
+  const rsub = document.getElementById("rsub"), rgate = document.getElementById("rgate"), rpw = document.getElementById("rpw");
+  const rcls = document.getElementById("rcls"), rboards = document.getElementById("rboards");
+  const b1 = document.getElementById("rboard1"), b2 = document.getElementById("rboard2"), bt1 = document.getElementById("bt1");
+  const bs1 = document.getElementById("bs1"), bs2 = document.getElementById("bs2");
   const RK = ["1ST", "2ND", "3RD", "4TH", "5TH"];
-  let pw = "", prevIds = null, timer = null;
-  try { pw = sessionStorage.getItem("ww2-rankpw") || ""; } catch (e) {}
-  const drawRank = (res) => {
-    rsub.textContent = "PLAYER " + res.tried + " · CLEAR " + res.done;
-    const ids = res.top.map((r) => r.sid + "|" + r.name);
-    [...rboard.querySelectorAll(".row:not(.head),.empty")].forEach((n) => n.remove());
-    if (!res.top.length) { const d = el("div", "empty", "아직 클리어한 플레이어가 없어요. INSERT COIN!"); rboard.append(d); }
-    res.top.forEach((r, i) => {
+  let pw = "", timer = null, last = null, pick = "";
+  const prev = { b1: null, b2: null };
+  try { pw = sessionStorage.getItem("ww2-rankpw") || ""; pick = sessionStorage.getItem("ww2-rankcls") || ""; } catch (e) {}
+  const fill = (box, data, key, showCls) => {
+    box.replaceChildren(el("div", "row head"));
+    box.firstChild.append(el("span", null, "RANK"), el("span", null, "NAME"), el("span", null, "TIME"));
+    const ids = data.top.map((r) => r.sid + "|" + r.name);
+    if (!data.top.length) box.append(el("div", "empty", "아직 클리어한 플레이어가 없어요."));
+    data.top.forEach((r, i) => {
       const row = el("div", "row r" + (i + 1));
-      if (prevIds && !prevIds.includes(ids[i])) row.classList.add("new");
-      row.append(el("span", "rk", RK[i]), el("span", "nm", r.sid + " " + r.name), el("span", "t", fmt(r.seconds)));
-      rboard.append(row);
+      if (prev[key] && !prev[key].includes(ids[i])) row.classList.add("new");
+      row.append(el("span", "rk", RK[i]), el("span", "nm", showCls ? r.cls + "반 " + r.name : r.sid + " " + r.name), el("span", "t", fmt(r.seconds)));
+      box.append(row);
     });
-    prevIds = ids;
+    prev[key] = ids;
+  };
+  const drawRank = (res) => {
+    last = res;
+    const cs = Object.keys(res.classes).sort((x, y) => (parseInt(x, 10) || 99) - (parseInt(y, 10) || 99));
+    if (!pick || !res.classes[pick]) pick = cs[0] || "";
+    rcls.replaceChildren();
+    cs.forEach((c) => { const b = el("button", c === pick ? "on" : "", res.classes[c].label); b.type = "button"; b.addEventListener("click", () => { pick = c; prev.b1 = null; try { sessionStorage.setItem("ww2-rankcls", c); } catch (e) {} drawRank(last); }); rcls.append(b); });
+    rcls.hidden = !cs.length;
+    const mine = res.classes[pick] || { label: "반별", top: [], done: 0, tried: 0 };
+    bt1.textContent = mine.label + " TOP 5";
+    fill(b1, mine, "b1", false); fill(b2, res.all, "b2", true);
+    bs1.textContent = "참여 " + mine.tried + "명 · 완주 " + mine.done + "명";
+    bs2.textContent = "참여 " + res.all.tried + "명 · 완주 " + res.all.done + "명";
+    rsub.textContent = "반을 누르면 그 반 순위로 바뀌어요";
   };
   const load = async () => {
-    try { drawRank(await call("rank", { pw })); rgate.hidden = true; rboard.hidden = false; try { sessionStorage.setItem("ww2-rankpw", pw); } catch (e) {} }
-    catch (e) { rsub.textContent = e.message; if (/비밀번호/.test(e.message)) { clearInterval(timer); timer = null; rgate.hidden = false; rboard.hidden = true; } }
+    try { drawRank(await call("rank", { pw })); rgate.hidden = true; rboards.hidden = false; try { sessionStorage.setItem("ww2-rankpw", pw); } catch (e) {} }
+    catch (e) { rsub.textContent = e.message; if (/비밀번호/.test(e.message)) { clearInterval(timer); timer = null; rgate.hidden = false; rboards.hidden = true; rcls.hidden = true; } }
   };
   const open = () => { pw = rpw.value.trim(); load(); clearInterval(timer); timer = setInterval(load, 5000); };
   document.getElementById("rgo").addEventListener("click", open);
@@ -1066,8 +1114,10 @@ if (MODE === "rank") {
 }
 if (LIVE) {
   who.hidden = false; setGate(true);
-  try { const w = JSON.parse(localStorage.getItem("ww2-who") || "null"); if (w) { sidI.value = w.sid || ""; snameI.value = w.name || ""; } } catch (e) {}
-  msg("학번, 이름, 복구 코드(숫자 4자리)를 넣고 '들어가기'를 누르세요. 처음이면 기억하기 쉬운 코드를 정하고, 다시 들어온 거라면 그때 정한 코드를 넣으면 이어서 할 수 있어요.", true);
+  try { const w = JSON.parse(localStorage.getItem("ww2-who") || "null"); if (w) { sidI.value = w.sid || ""; snameI.value = w.name || ""; clsI.value = w.cls || ""; } } catch (e) {}
+  sidI.addEventListener("input", () => { const v = sidI.value.trim(); if (/^\d{5}$/.test(v)) { const c = String(parseInt(v.slice(1, 3), 10)); if (clsI.querySelector('option[value="' + c + '"]')) clsI.value = c; } });
+  for (const b of document.querySelectorAll(".homeB")) b.addEventListener("click", () => { if (dirty) pushSave(); setTimeout(() => NAV(""), dirty ? 600 : 0); });
+  msg("학번, 반, 이름, 복구 코드(숫자 4자리)를 넣고 '들어가기'를 누르세요. 처음이면 기억하기 쉬운 코드를 정하고, 다시 들어온 거라면 그때 정한 코드를 넣으면 이어서 할 수 있어요.", true);
   loginBtn.addEventListener("click", doLogin);
   for (const x of [sidI, snameI, pinI]) x.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) doLogin(); });
   startBtn.addEventListener("click", startQuiz);
